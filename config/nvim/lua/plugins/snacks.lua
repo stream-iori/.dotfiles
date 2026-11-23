@@ -4,6 +4,11 @@ return {
     priority = 1000,
     lazy = false,
     opts = {
+      lazygit = {
+        win = {
+          b = { terminal_color_4 = "#89b4fa" },
+        },
+      },
       terminal = {
         win = {
           position = "float",
