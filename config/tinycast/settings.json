@@ -59,7 +59,7 @@
     "actions": {}
   },
   "commands": {
-    "builtInEnabled": true,
+    "builtInEnabled": false,
     "builtIn": {},
     "enabled": false,
     "showInLauncher": true
@@ -125,10 +125,22 @@
   "snippets": {
     "showInLauncher": true,
     "folder": null,
-    "commands": {}
+    "defaultAction": "paste",
+    "commands": {
+      "search-snippets": {
+        "shortcut": "ctrl+cmd+s",
+        "alias": "search-snippets",
+        "showInLauncher": true
+      },
+      "create-snippet": {
+        "shortcut": null,
+        "alias": null,
+        "showInLauncher": false
+      }
+    }
   },
   "navigation": {
-    "enabled": true,
+    "enabled": false,
     "menuSearchShowsAppleMenu": false,
     "menuSearchDisabledApps": [],
     "commands": {}
@@ -208,7 +220,13 @@
   "emoji": {
     "skinTone": "none",
     "gridColumns": 8,
-    "commands": {}
+    "commands": {
+      "search-emoji": {
+        "shortcut": null,
+        "alias": null,
+        "showInLauncher": false
+      }
+    }
   },
   "calendar": {
     "showInLauncher": true,
