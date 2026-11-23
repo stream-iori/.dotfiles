@@ -276,13 +276,14 @@ Neo-tree 中用 `a` 新建、`r` 重命名、`d` 删除，`s`/`v` 分屏打开�
 
 ### 同时对照两个文件
 
-1. 用 `<leader>-` 水平分屏，或 `<leader>\|` 垂直分屏。
-2. 用 `<C-h/j/k/l>` 在窗口间移动。
+1. 用 `<leader>ws` 水平分屏，或 `<leader>wv` 垂直分屏。
+2. 用 `<leader>wh/wj/wk/wl` 切到左、下、上、右的窗口，也可以用 `<leader>ww` 循环切换。
 3. 用 `<leader><space>` 在当前窗口打开另一个文件。
 4. 用 `<leader>wm` 临时最大化当前窗口，再按一次恢复。
 5. 用 `<leader>wd` 关闭当前窗口。
 
-窗口太窄时用 `<C-Left>` / `<C-Right>` 调整宽度，用 `<C-Up>` / `<C-Down>` 调整高度。
+用 `<leader>w<` / `<leader>w>` 缩窄或加宽，用 `<leader>w-` / `<leader>w+` 降低或增高，每次调整 2 格。
+用 `<leader>w=` 均分窗口，用 `<leader>wH/wJ/wK/wL` 将当前窗口移到最左、最下、最上、最右。
 
 ## 场景七：使用补全、LSP 和重构完成一次功能修改
 

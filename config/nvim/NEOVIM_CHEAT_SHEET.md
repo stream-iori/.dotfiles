@@ -90,11 +90,14 @@ Neo-tree 内常用操作：
 | --- | --- |
 | 浮动终端 | `<C-/>` |
 | 终端进入 Normal 模式 | `<Esc>` |
-| 窗口跳转 | `<C-h/j/k/l>` |
-| 调整窗口高度 | `<C-Up>` / `<C-Down>` |
-| 调整窗口宽度 | `<C-Left>` / `<C-Right>` |
-| 水平分屏 | `<leader>-` |
-| 垂直分屏 | `<leader>\|` |
+| 切到左 / 下 / 上 / 右窗口 | `<leader>wh/wj/wk/wl` 或 `<C-h/j/k/l>` |
+| 循环切换窗口 | `<leader>ww` |
+| 移到最左 / 最下 / 最上 / 最右 | `<leader>wH/wJ/wK/wL` |
+| 缩窄 / 加宽，每次 2 列 | `<leader>w<` / `<leader>w>` |
+| 降低 / 增高，每次 2 行 | `<leader>w-` / `<leader>w+` |
+| 均分窗口 | `<leader>w=` |
+| 水平分屏 | `<leader>ws` 或 `<leader>-` |
+| 垂直分屏 | `<leader>wv` 或 `<leader>\|` |
 | 关闭窗口 | `<leader>wd` |
 | 最大化 / 恢复窗口 | `<leader>wm` |
 

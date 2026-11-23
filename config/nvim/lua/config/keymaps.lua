@@ -5,6 +5,15 @@
 --
 local map = vim.keymap.set
 
+-- Keep split resizing under the window prefix to avoid system shortcut conflicts.
+for _, key in ipairs({ "<C-Up>", "<C-Down>", "<C-Left>", "<C-Right>" }) do
+  pcall(vim.keymap.del, "n", key)
+end
+map("n", "<leader>w<lt>", "<cmd>vertical resize -2<cr>", { desc = "Decrease Window Width" })
+map("n", "<leader>w>", "<cmd>vertical resize +2<cr>", { desc = "Increase Window Width" })
+map("n", "<leader>w-", "<cmd>resize -2<cr>", { desc = "Decrease Window Height" })
+map("n", "<leader>w+", "<cmd>resize +2<cr>", { desc = "Increase Window Height" })
+
 -- Use the jump list for all everyday navigation returns, including LSP jumps.
 map("n", "<C-t>", "<C-o>", { desc = "Back to Previous Location" })
 
