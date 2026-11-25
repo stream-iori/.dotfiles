@@ -29,7 +29,8 @@ Neovide 额外支持 `<D-s>` 保存、Visual `<D-c>` 复制，以及各模式下
 
 | 功能 | 快捷键 |
 | --- | --- |
-| 打开 Neo-tree 并定位当前文件（项目根目录） | `<leader>e` / `<leader>fe` / `<leader>gp` |
+| 在当前文件窗口和 Neo-tree 之间切换，进入时定位文件 | `<leader>e` |
+| 打开 Neo-tree 并定位当前文件（项目根目录） | `<leader>fe` / `<leader>gp` |
 | 打开 Neo-tree（当前工作目录） | `<leader>E` / `<leader>fE` |
 | 复制光标所在声明（Java、TypeScript/TSX、Python、Rust） | `<leader>fy` |
 | 复制当前文件相对路径（Git 根优先，否则项目根） | `<leader>fY` |

@@ -14,8 +14,14 @@ return {
     keys = {
       {
         "<leader>e",
-        reveal,
-        desc = "Reveal Current File in NeoTree",
+        function()
+          if vim.bo.filetype == "neo-tree" then
+            vim.cmd.wincmd("p")
+          else
+            reveal()
+          end
+        end,
+        desc = "Reveal Current File or Return to Previous Window",
       },
       { "<leader>fe", reveal, desc = "Reveal Current File in NeoTree" },
       { "<leader>gp", reveal, desc = "Reveal Current File in NeoTree" },

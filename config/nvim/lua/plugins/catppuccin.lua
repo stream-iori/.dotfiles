@@ -2,7 +2,7 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = "catppuccin",
+      colorscheme = "catppuccin-nvim",
     },
   },
   { "folke/tokyonight.nvim", enabled = false },
@@ -15,6 +15,10 @@ return {
       transparent_background = false,
       term_colors = true,
       compile_path = vim.fn.stdpath("cache") .. "/catppuccin",
+      custom_highlights = {
+        WinSeparator = { fg = "#6b6b6b" },
+        NeoTreeCursorLine = { bg = "#585b70" },
+      },
       integrations = {
         blink_cmp = true,
         gitsigns = true,
@@ -47,7 +51,7 @@ return {
     },
     config = function(_, opts)
       require("catppuccin").setup(opts)
-      vim.cmd.colorscheme("catppuccin")
+      vim.cmd.colorscheme("catppuccin-nvim")
     end,
   },
 }
