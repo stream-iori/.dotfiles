@@ -42,7 +42,8 @@ Neovide 额外支持 `<D-s>` 保存、Visual `<D-c>` 复制，以及各模式下
 | 全局文本搜索 | `<leader>sg` |
 | 当前目录文本搜索 | `<leader>sG` |
 | 搜索光标下单词 | `<leader>sw` |
-| 搜索当前 / 工作区符号 | `<leader>ss` / `<leader>sS` |
+| 搜索工作区符号 | `<leader>ss` |
+| 搜索当前文件符号 | `<leader>sS` |
 | 当前文件结构侧栏 | `<leader>cs` |
 | 搜索命令 | `<leader>sC` |
 | 恢复上一次搜索 | `<leader>sR` |
