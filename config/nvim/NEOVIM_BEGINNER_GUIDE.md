@@ -256,9 +256,11 @@ Visual 选中若干行后输入 `:s/old/new/gc`，Neovim 会自动把范围限�
 | 最近文件 | `<leader>fr` |
 | 项目树，定位当前文件，再按一次返回文件窗口 | `<leader>e` |
 | 复制光标所在的类、方法、字段或函数 | `<leader>fy` |
-| 复制当前文件相对路径 | `<leader>fY` |
+| 复制文件相对路径，或 Java 依赖的 JAR 路径与 Maven 坐标 | `<leader>fY` |
 
 复制引用支持 Java、TypeScript/TSX、Python 和 Rust。光标在调用处时复制包住这行的声明，不追踪被调用的对象；需要文件路径时用 `<leader>fY`。
+
+用 `gd` 跳到 Java 依赖类后，按 `<leader>fY` 复制 `JAR 绝对路径!/包路径/类名.class`。能确认 Maven 坐标时，第二行是 `groupId:artifactId:version`。JDK 模块类会复制 `jrt:/` 路径。
 
 知道文件名时优先用文件搜索；需要理解目录结构、创建或重命名文件时再打开 Neo-tree。
 

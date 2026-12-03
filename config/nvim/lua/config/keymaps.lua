@@ -24,4 +24,4 @@ map("x", "<BS>", selection.shrink, { desc = "Shrink Structural Selection" })
 
 local reference = require("config.copy-reference")
 map("n", "<leader>fy", reference.copy_symbol, { desc = "Copy Reference" })
-map("n", "<leader>fY", reference.copy_path, { desc = "Copy Relative Path" })
+map("n", "<leader>fY", reference.copy_path, { desc = "Copy File or Dependency Path" })
