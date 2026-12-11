@@ -94,5 +94,6 @@ export PATH="/Users/stream/.meso/bin:$PATH"
 
 export PATH="$HOME/.utoo-proxy:$PATH"
 
-export PATH="$HOME/.antfamily:$PATH"
 
+
+export PATH="$HOME/.antfamily/bin:$PATH"
