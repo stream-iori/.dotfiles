@@ -59,6 +59,12 @@ path=($CARGO_HOME/bin $path)
 # Go
 export GOPATH="$XDG_DATA_HOME/go"
 export GOBIN="$GOPATH/bin"
+# Use the external build cache when the volume is available.
+if [[ -d /Volumes/Working-Volume/go-cache ]]; then
+  export GOCACHE=/Volumes/Working-Volume/go-cache
+elif [[ ${GOCACHE:-} == /Volumes/Working-Volume/go-cache ]]; then
+  unset GOCACHE
+fi
 export GOPRIVATE="gitlab.alipay-inc.com,code.alipay.com,rsc.io/private"
 export GOPROXY="https://goproxy.cn,direct"
 path=($GOBIN $path)

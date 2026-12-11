@@ -71,7 +71,23 @@
     "opensNewWindow": false,
     "passesSelectedText": false,
     "confirmsBeforeDelete": true,
-    "commands": {}
+    "commands": {
+      "create-quicklink": {
+        "shortcut": null,
+        "alias": null,
+        "showInLauncher": false
+      },
+      "import-quicklinks": {
+        "shortcut": null,
+        "alias": null,
+        "showInLauncher": false
+      },
+      "export-quicklinks": {
+        "shortcut": null,
+        "alias": null,
+        "showInLauncher": false
+      }
+    }
   },
   "appleShortcuts": {
     "enabled": false
