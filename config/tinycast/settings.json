@@ -151,11 +151,6 @@
         "shortcut": "ctrl+cmd+s",
         "alias": "search-snippets",
         "showInLauncher": true
-      },
-      "create-snippet": {
-        "shortcut": null,
-        "alias": null,
-        "showInLauncher": false
       }
     }
   },
