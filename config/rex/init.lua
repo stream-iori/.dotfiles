@@ -35,7 +35,7 @@ bind("shift+p", "pane.rename")
 bind("v", "pane.copy_mode.enter")
 bind("b", "client.sidebar.toggle")
 
--- Ctrl+X g: navigate until Enter or Escape.
+-- Ctrl+X g: navigate until Enter or Escape. Use / to search tabs and panes.
 rex.mode("navigate", { exclusive = true })
 bind("g", "client.mode.enter", { name = "navigate", once = false })
 rex.bind("navigate/up", "session.previous")
@@ -47,6 +47,73 @@ for i = 1, 9 do
 end
 rex.bind("navigate/escape", "client.mode.exit")
 rex.bind("navigate/enter", "client.mode.exit")
+
+-- The sidebar filter only narrows the list. Give each picker row a stable pane ID.
+local function paneTitle(session, window, block)
+  local parts = {}
+  if window.label and not window.label:match("^Window %x+$") then
+    parts[1] = window.label
+  end
+  if block.label ~= "shell" then
+    parts[#parts + 1] = block.label
+  end
+  if block.creator_name == "com.superlogical.terminal" then
+    local info = rex.call("block.method", { session_id = session, block_id = block.block_id, method = "process" })
+    local proc = info and (info.foreground or info.child)
+    if proc then
+      parts[#parts + 1] = proc.name
+      parts[#parts + 1] = proc.cwd
+    end
+  end
+  return table.concat(parts, "  ")
+end
+
+rex.action({
+  name = "navigate_filter",
+  title = "Filter Tabs and Panes",
+  run = function()
+    rex.client.queue("client.mode.exit")
+    local rows, targets = {}, {}
+    for _, session in ipairs(rex.call("session.list").sessions) do
+      local sid = session.session_id
+      local view = rex.session.view({ session_id = sid })
+      if not view then
+        local attached = rex.call("session.attach", { session_id = sid })
+        view = attached and attached.view
+      end
+      for tab, window in ipairs(view and view.windows or {}) do
+        local pane = 0
+        for _, layer in ipairs(window.layers) do
+          for _, block in ipairs(layer.blocks or {}) do
+            pane = pane + 1
+            local id = block.block_id
+            targets[id] = { session_id = sid, window_id = window.window_id }
+            rows[#rows + 1] = {
+              id = id,
+              title = string.format("Tab %d · Pane %d  %s", tab, pane, paneTitle(sid, window, block)),
+              subtitle = session.label,
+            }
+          end
+        end
+      end
+    end
+    if #rows == 0 then
+      return
+    end
+    local id = rex.ui.pick({ title = "Filter Tabs and Panes", items = rows })
+    local target = targets[id]
+    if not target then
+      return
+    end
+    local _, err = rex.session.focus_block({ session_id = target.session_id, block_id = id })
+    if err then
+      error(err)
+    end
+    -- Server focus alone does not change the tab displayed by the Mac client.
+    rex.client.queue("session.select", target)
+  end,
+})
+rex.bind("navigate//", "navigate_filter")
 
 bind("r", "client.mode.enter", { name = "resize", once = false })
 for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
