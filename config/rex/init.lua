@@ -11,7 +11,7 @@ bind("shift+/", "client.key_hints.show")
 bind("shift+s", "client.settings")
 bind("shift+r", "client.config.reload")
 bind("w", "session.switch")
-bind("g", "pane.go_to")
+bind("shift+g", "pane.go_to")
 bind("shift+n", "session.new")
 bind("shift+w", "session.rename")
 -- No session.close: closing a Rex session may end running jobs.
@@ -35,9 +35,23 @@ bind("shift+p", "pane.rename")
 bind("v", "pane.copy_mode.enter")
 bind("b", "client.sidebar.toggle")
 
+-- Ctrl+X g: navigate until Enter or Escape.
+rex.mode("navigate", { exclusive = true })
+bind("g", "client.mode.enter", { name = "navigate", once = false })
+rex.bind("navigate/up", "session.previous")
+rex.bind("navigate/down", "session.next")
+rex.bind("navigate/tab", "client.tab.next")
+rex.bind("navigate/shift+tab", "client.tab.previous")
+for i = 1, 9 do
+  rex.bind("navigate/" .. i, "client.tab.goto", { index = i })
+end
+rex.bind("navigate/escape", "client.mode.exit")
+rex.bind("navigate/enter", "client.mode.exit")
+
 bind("r", "client.mode.enter", { name = "resize", once = false })
 for key, dir in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
   bind(key, "pane.focus." .. dir)
+  rex.bind("navigate/" .. key, "pane.focus." .. dir)
   rex.bind("resize/" .. key, "pane.resize", { direction = dir })
   rex.bind("resize/" .. dir, "pane.resize", { direction = dir })
 end
