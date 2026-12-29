@@ -19,8 +19,15 @@ link_file() {
 
   echo "Linking: $src -> $dst"
   mkdir -p "$(dirname "$dst")"
-  ln -sf "$src" "$dst"
+  ln -sfn "$src" "$dst"
 }
+
+# Relink Karabiner without changing other applications.
+if [ "${1:-}" = "--karabiner-only" ]; then
+  test -d "$DOTFILES_ROOT/config/karabiner"
+  link_file "$DOTFILES_ROOT/config/karabiner" "$HOME/.config/karabiner"
+  exit 0
+fi
 
 # 1. Process *.symlink files (map to ~/.*)
 echo "Processing standard dotfiles..."
