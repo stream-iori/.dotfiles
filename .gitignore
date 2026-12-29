@@ -1,4 +1,4 @@
-karabiner/automatic_backups
+config/karabiner/automatic_backups
 config/nvim/lazyvim.json
 *.un~
 vim/sessions

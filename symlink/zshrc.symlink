@@ -101,6 +101,9 @@ export PATH="$HOME/.antfamily/bin:$PATH"
 # Added by git-ai installer on Tue Dec 15 10:30:17 2026
 export PATH="/Users/stream/.git-ai/bin:$PATH"
 
+# Added by Antigravity CLI installer
+export PATH="/Users/stream/.local/bin:$PATH"
+
 # opencode
 export PATH=/Users/stream/.opencode/bin:$PATH
 

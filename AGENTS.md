@@ -3,7 +3,7 @@
 ## Project Structure
 
 - `config/` contains app settings, including Neovim, Ghostty, Kitty, Herdr, and shell helpers under `config/my-zsh/`. Keep Neovim keymaps and core settings in `config/nvim/lua/config/`, and plugin specs in `config/nvim/lua/plugins/`.
-- `symlink/` and `git/` hold home-directory dotfiles. Files named `*.symlink` install as hidden files in `$HOME`. Karabiner rules live in `karabiner/assets/complex_modifications/`.
+- `symlink/` and `git/` hold home-directory dotfiles. Files named `*.symlink` install as hidden files in `$HOME`. Karabiner rules live in `config/karabiner/assets/complex_modifications/`.
 - `scripts/` contains setup and maintenance tools. Neovim and IdeaVim workflow guides live in `config/nvim/`.
 
 ## Setup and Validation
@@ -13,6 +13,7 @@ There is no repository-wide build, automated test suite, or coverage target. Run
 | Command | Use |
 | --- | --- |
 | `bash scripts/link.sh` | Install dotfile links into your home directory. This changes live configuration and may move existing targets to `.bak`; use a disposable home when testing the installer. |
+| `bash scripts/link.sh --karabiner-only` | Link only Karabiner into `~/.config/karabiner`. |
 | `bash -n scripts/link.sh` | Check a Bash script without running it. |
 | `zsh -n symlink/zshrc.symlink` | Check Zsh syntax without sourcing the file. |
 | `nvim --headless '+qa!'` | Smoke-test the linked Neovim config. For plugin or keymap changes, also run `:checkhealth` or exercise the mapping in Neovim. |
