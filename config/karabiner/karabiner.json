@@ -144,15 +144,6 @@
               "to": [{ "consumer_key_code": "fastforward" }]
             }
           ]
-        },
-        {
-          "identifiers": {
-            "is_keyboard": true,
-            "is_pointing_device": true,
-            "product_id": 64112,
-            "vendor_id": 9639
-          },
-          "ignore": false
         }
       ],
       "name": "stream-keyborads",
