@@ -47,11 +47,6 @@ zinit snippet OMZ::plugins/git
 [[ -f $DOTFILES/config/my-zsh/aliases.zsh ]] && . $DOTFILES/config/my-zsh/aliases.zsh
 [[ -f $DOTFILES/config/my-zsh/functions.zsh ]] && . $DOTFILES/config/my-zsh/functions.zsh
 
-# Atuin (History)
-if (( $+commands[atuin] )); then
-  zinit ice wait'0' lucid nocompile atinit'eval "$(atuin init zsh)"'; zinit light zdharma-continuum/null
-fi
-
 # Zoxide (Navigation)
 if (( $+commands[zoxide] )); then
   eval "$(zoxide init zsh)"
