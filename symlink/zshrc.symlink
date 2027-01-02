@@ -106,3 +106,15 @@ export PATH="/Users/stream/.local/bin:$PATH"
 
 # opencode
 export PATH=/Users/stream/.opencode/bin:$PATH
+
+# added by acli install
+export PATH="/Users/stream/codes/antcodes/labs/diorama-parent/release/work/anatomist-atc-2.0.2-d2038830/market-direct:$PATH"
+
+# added by acli install
+export PATH="/Users/stream/.local/state/raid/acceptance-0150/final/check-install:$PATH"
+
+# added by acli install
+export PATH="/var/folders/hq/68xf8zr13_18y558cmx_r5480000gp/T/tmpfhrb16ce:$PATH"
+
+# added by acli install
+export PATH="/Users/stream/codes/antcodes/raid-cli/dist/0.15.0/install-btong954:$PATH"
